@@ -40,7 +40,8 @@ const viewport = dialog.querySelector('.viewport');
 const scale = dialog.querySelector('.scale');
 function setZoom(expanded) {
   viewport.classList.toggle('expanded', expanded);
-  scale.textContent = expanded ? 'Fit' : 'Zoom in';
+  scale.textContent = document.documentElement.lang === 'zh-CN'
+    ? (expanded ? '适应窗口' : '放大') : (expanded ? 'Fit' : 'Zoom in');
   viewport.scrollTo(0,0);
 }
 dialog.querySelector('.close').onclick = () => dialog.close();

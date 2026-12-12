@@ -5,73 +5,92 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Figure palettes · Pixel2Primitives</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="palettes.css">
+<link rel="stylesheet" href="palettes.css?v=2">
 <script defer src="vendor/fflate/fflate.min.js"></script>
 <script defer src="samples.js"></script>
 <script defer src="palette-index.js"></script>
-<script defer src="site.js"></script>
-<script defer src="palettes.js"></script>
+<script defer src="site.js?v=palettes2"></script>
+<script defer src="palettes.js?v=2"></script>
 </head>
 <body>
 <header></header>
 <main id="palettes">
   <div class="intro">
-    <h1>Figure palettes</h1>
-    <p>Explore colors from research papers, preview them on a figure and copy a palette for your own work.</p>
+    <div class="row heading">
+      <h1 data-zh="科研调色板">Figure palettes</h1>
+      <div class="segmented languages" role="group" aria-label="Language / 语言">
+        <button lang="en" data-lang="en" aria-pressed="true">EN</button>
+        <button lang="zh-CN" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><div><strong data-zh="选图或借用配色">Pick a figure or borrow colors</strong>
+        <p><span data-zh="打开">In</span>
+          <button id="browse" data-zh="论文配色">From papers</button><span data-zh="，点缩略图换图，点「套用配色」只借用颜色。">, click a thumbnail to switch figures or Use colors to keep the current figure.</span></p></div></li>
+      <li><div><strong data-zh="调整配色">Adjust the colors</strong>
+        <p><button id="try" data-zh="试试玫瑰石英">Try Rose quartz</button><span data-zh="，点色块微调，切换「原图 / 换色后」看区别。">, edit a swatch, then compare Original and Recolored.</span></p></div></li>
+      <li><div><strong data-zh="用到自己的图里">Use it in your work</strong>
+        <p data-zh="选 HEX、Python、R 或 CSS，点「复制色板」即可粘贴色值或代码。">Choose HEX, Python, R or CSS. Click Copy palette to get the values or code.</p></div></li>
+    </ol>
   </div>
-  <section id="studio" aria-label="Live figure editor">
+  <section id="studio" aria-label="Live figure editor" data-zh-label="论文图配色预览">
     <div class="artboard">
       <div class="row">
-        <div class="segmented" aria-label="Compare slide colors">
-          <button id="original" aria-pressed="false">Original</button>
-          <button id="edited" aria-pressed="true">Recolored</button>
+        <div class="segmented" role="group" aria-label="Compare slide colors" data-zh-label="对比换色效果">
+          <button id="original" aria-pressed="false" data-zh="原图">Original</button>
+          <button id="edited" aria-pressed="true" data-zh="换色后">Recolored</button>
         </div>
-        <label class="gray"><input id="gray" type="checkbox"> Grayscale</label>
+        <label class="gray"><input id="gray" type="checkbox"> <span data-zh="灰度预览">Grayscale</span></label>
       </div>
-      <button id="preview" aria-label="Enlarge slide preview"><img id="slide" alt="Slide preview"></button>
+      <button id="preview" aria-label="Enlarge slide preview" data-zh-label="放大预览"><img id="slide" alt="Slide preview"></button>
       <div class="row">
         <div class="identity">
           <a id="reference"></a>
           <div id="title"></div>
         </div>
-        <div class="arrows"><button id="prev" aria-label="Previous figure">←</button><button id="next" aria-label="Next figure">→</button></div>
+        <div class="arrows"><button id="prev" aria-label="Previous figure" data-zh-label="上一张图">←</button><button id="next" aria-label="Next figure" data-zh-label="下一张图">→</button></div>
       </div>
     </div>
     <aside>
-      <div class="row"><h2 id="name">Figure colors</h2><button id="reset">Reset</button></div>
+      <div class="row"><h2 id="name">Figure colors</h2><button id="reset" data-zh="重置">Reset</button></div>
       <div id="chips"></div>
       <div class="row edit-actions">
-        <button id="rotate" title="Cycle colors between the fills">↻ Rotate</button>
+        <button id="rotate" title="Cycle colors between the fills" data-zh="↻ 轮换">↻ Rotate</button>
         <button id="save">♡ Save</button>
         <button id="share">Copy link</button>
       </div>
       <div class="row copy">
-        <select id="format" aria-label="Palette format">
+        <select id="format" aria-label="Palette format" data-zh-label="复制格式">
           <option>HEX</option><option>Python</option><option>R</option><option>CSS</option>
         </select>
-        <button id="copyColors">Copy palette</button>
+        <button id="copyColors" data-zh="复制色板">Copy palette</button>
       </div>
     </aside>
   </section>
-  <p class="footnote">Edit up to six frequent solid fills. Text, strokes and photos keep their colors. Grayscale only affects the preview.</p>
+  <details class="tips">
+    <summary data-zh="哪些颜色可以改？怎样保存和分享？">Which colors change? How do I save or share a palette?</summary>
+    <p data-zh="每张示例图最多提取 6 种常用纯色填充。同色形状会一起变化，文字、描边、渐变和照片保留原样。点「轮换」可调整颜色顺序，灰度预览只影响显示。">Each example uses up to six common solid fills. Shapes with the same fill change together. Text, strokes, gradients and photos stay as they are. Rotate cycles the colors. Grayscale only affects the preview.</p>
+    <p data-zh="「收藏」把色板保存在当前浏览器。切换示例前，记得先收藏喜欢的配色。网页版可用「复制链接」分享当前示例和颜色。复制色板时，选 HEX 可得到色值列表，选 Python、R 或 CSS 可直接得到代码。">Save keeps colors in this browser so you can reuse them after switching figures. On the web, Copy link shares the figure and its colors. Copy palette gives you a list of HEX values or code for Python, R or CSS.</p>
+  </details>
   <div class="row library">
-    <h2>Palette library</h2>
-    <div class="segmented" aria-label="Palette sources">
-      <button data-section="design" aria-pressed="true">Design sets</button>
+    <h2 data-zh="色板库">Palette library</h2>
+    <div class="segmented" role="group" aria-label="Palette sources" data-zh-label="色板来源">
+      <button data-section="design" aria-pressed="true" data-zh="预设色板">Design sets</button>
       <button data-section="paper" aria-pressed="false">From papers</button>
-      <button data-section="saved" aria-pressed="false">Saved</button>
+      <button data-section="saved" aria-pressed="false" data-zh="已收藏">Saved</button>
     </div>
   </div>
+  <p class="hint" id="paper-hint" hidden data-zh="点缩略图会切换示例。只想借用颜色？点「套用配色」，当前图保持不变。">Click a thumbnail to switch figures. To keep your figure and borrow another paper’s palette, click Use colors.</p>
   <div id="paper-tools" hidden>
-    <input type="search" id="find" placeholder="Paper, venue or ID" aria-label="Search papers">
-    <select id="hue" aria-label="Contains color">
-      <option value="">Any hue</option><option>Red</option><option>Orange</option><option>Yellow</option>
-      <option>Green</option><option>Teal</option><option>Blue</option><option>Purple</option><option>Pink</option>
+    <input type="search" id="find" placeholder="Paper, venue or ID" aria-label="Search papers" data-zh-label="搜索论文">
+    <select id="hue" aria-label="Contains color" data-zh-label="筛选包含指定颜色的论文">
+      <option value="" data-zh="全部色相">Any hue</option><option value="Red" data-zh="红色">Red</option><option value="Orange" data-zh="橙色">Orange</option><option value="Yellow" data-zh="黄色">Yellow</option>
+      <option value="Green" data-zh="绿色">Green</option><option value="Teal" data-zh="青色">Teal</option><option value="Blue" data-zh="蓝色">Blue</option><option value="Purple" data-zh="紫色">Purple</option><option value="Pink" data-zh="粉色">Pink</option>
     </select>
   </div>
   <div id="cards"></div>
   <p id="message" role="status" aria-live="polite"></p>
-  <label id="manual" hidden>Copy the selected text<input readonly></label>
+  <label id="manual" hidden><span data-zh="请复制选中的内容">Copy the selected text</span><input readonly></label>
 </main>
 <footer></footer>
 </body>

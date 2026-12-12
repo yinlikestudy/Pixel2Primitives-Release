@@ -1,16 +1,16 @@
 // Each lazy-loaded script supplies one vector preview with tagged fill colors.
 const paletteAssets = Object.create(null);
 const designs = [
-  ['Coastal paper', 'Cool groups with a warm highlight', '85BCE6 8BD3C4 F4B586 C3BCF0 F2CE72 F09BA6'],
-  ['Rose quartz', 'Soft categories', 'F093AC 8C9BEB FBC897 93D1D1 CBB0E6 E7DCCF'],
-  ['Botanical', 'Natural, low-saturation groups', '92C6AB C8DB8D EDBD86 78B1BF EDA094 B9B4D9'],
-  ['Blueprint', 'Blue tonal scale', 'DCEBF9 BBD9F3 93C2E9 74A9DC 5987C5 4466A6'],
-  ['Sunlit clay', 'Warm and cool pairs', 'ED967F 95BED3 F3BF73 85C1AB D994AE B1A4DC'],
-  ['Mineral', 'Muted categories', '8BB4B2 A8B4CF D69381 E5BF91 B8A0B8 BDC7A9'],
-  ['Peach & iris', 'Two groups with paired tints', 'F99D80 A499E4 FFC7AA C8BBF1 FFE0CE E4DDF9'],
-  ['Aurora', 'Bright categories', '66C9C3 909CFF FF9D9D F7D265 9BD891 DC99EA'],
-  ['Fog to pine', 'Teal tonal scale', 'DCF2EC B9E6DC 91D4C7 70BEAF 4DA59F 328482']
-].map(([name, note, hex]) => ({name,note,colors:hex.split(' ')}));
+  ['Coastal paper', 'Cool groups with a warm highlight', '85BCE6 8BD3C4 F4B586 C3BCF0 F2CE72 F09BA6', '海岸', '冷色分组，暖色突出重点'],
+  ['Rose quartz', 'Soft categories', 'F093AC 8C9BEB FBC897 93D1D1 CBB0E6 E7DCCF', '玫瑰石英', '柔和的分类配色'],
+  ['Botanical', 'Natural, low-saturation groups', '92C6AB C8DB8D EDBD86 78B1BF EDA094 B9B4D9', '植物园', '低饱和度的自然色'],
+  ['Blueprint', 'Blue tonal scale', 'DCEBF9 BBD9F3 93C2E9 74A9DC 5987C5 4466A6', '蓝图', '由浅到深的蓝色'],
+  ['Sunlit clay', 'Warm and cool pairs', 'ED967F 95BED3 F3BF73 85C1AB D994AE B1A4DC', '暖陶', '冷暖色成对搭配'],
+  ['Mineral', 'Muted categories', '8BB4B2 A8B4CF D69381 E5BF91 B8A0B8 BDC7A9', '矿石', '柔和的中性色调'],
+  ['Peach & iris', 'Two groups with paired tints', 'F99D80 A499E4 FFC7AA C8BBF1 FFE0CE E4DDF9', '蜜桃与鸢尾', '两组深浅搭配的色阶'],
+  ['Aurora', 'Bright categories', '66C9C3 909CFF FF9D9D F7D265 9BD891 DC99EA', '极光', '明快的分类配色'],
+  ['Fog to pine', 'Teal tonal scale', 'DCF2EC B9E6DC 91D4C7 70BEAF 4DA59F 328482', '雾与松', '由浅到深的青绿色']
+].map(([name, note, hex, zhName, zhNote]) => ({name,note,zhName,zhNote,colors:hex.split(' ')}));
 
 const figures = samples.filter(s => figureColors[s.id]);
 const params = new URLSearchParams(location.hash.slice(1));
@@ -20,6 +20,61 @@ const bytes = encoded => Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
 const preview = $('#slide');
 let source, colors, svg, mode, previewUrl, timer, library = 'design';
 let saved = [];
+let activePalette;
+const languageKey = 'p2p.paletteLanguage';
+const requestedLanguage = new URLSearchParams(location.search).get('lang');
+let language;
+try { language = localStorage.getItem(languageKey); } catch {}
+if (['en','zh'].includes(requestedLanguage)) language = requestedLanguage;
+if (!['en','zh'].includes(language)) language = navigator.language.startsWith('zh') ? 'zh' : 'en';
+const t = (en,zh) => language === 'zh' ? zh : en;
+
+const translated = [...document.querySelectorAll('[data-zh]')].map(el => [el,el.textContent]);
+const labels = [...document.querySelectorAll('[data-zh-label]')].map(el => [el,el.getAttribute('aria-label')]);
+
+function translate() {
+  document.documentElement.lang = t('en','zh-CN');
+  document.title = t('Figure palettes','科研调色板') + ' · Pixel2Primitives';
+  for (const [el,en] of translated) el.textContent = t(en,el.dataset.zh);
+  for (const [el,en] of labels) el.setAttribute('aria-label',t(en,el.dataset.zhLabel));
+  for (const btn of document.querySelectorAll('[data-lang]')) {
+    btn.setAttribute('aria-pressed',btn.dataset.lang === language);
+  }
+  for (const [href,en,zh] of [['index','Overview','概览'],['benchmark','Benchmark','评测集'],
+    ['dataset','Dataset','数据集'],['palettes','Palettes','调色板']]) {
+    const link = $('nav a:not(.brand)[href="'+href+'.html"]');
+    if (link) link.textContent = t(en,zh);
+  }
+  dialog.querySelector('.close').setAttribute('aria-label',t('Close','关闭'));
+  $('#rotate').title = t('Cycle colors between the fills','依次轮换各组填充色');
+  $('#find').placeholder = t('Paper, venue or ID','论文标题、会议或编号');
+  $('[data-section="paper"]').textContent = t('From papers','论文配色') + ' · ' + figures.length;
+  $('#share').textContent = location.protocol === 'file:' ? t('Bookmark','保存到地址栏') : t('Copy link','复制链接');
+  $('#message').textContent = '';
+}
+
+function setLanguage(next) {
+  if (language === next) return;
+  language = next;
+  try { localStorage.setItem(languageKey,language); } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.set('lang',language);
+    history.replaceState(null,'',url);
+  }
+  translate();
+  const currentMode = mode;
+  buildChips(activePalette,currentMode);
+  showCards();
+}
+
+function paletteName(set) {
+  if (set === 'original') return t('Figure colors','原图配色');
+  if (set === 'custom') return t('Custom palette','自定义配色');
+  if (set.number) return t('Saved ','收藏 ') + set.number;
+  return t(set.name,set.zhName || set.name);
+}
+
 try {
   const parsed = JSON.parse(localStorage.getItem(storageKey));
   if (Array.isArray(parsed)) saved = parsed.filter(group =>
@@ -58,10 +113,10 @@ async function openFigure(row, initial) {
     const asset = await loadAsset(row.id);
     if (source !== row) return;
     svg = fflate.strFromU8(fflate.gunzipSync(bytes(asset.svg)));
-    update();
+    update(mode);
     $('#preview').disabled = false;
   } catch {
-    if (source === row) notify('Could not open this slide. Check that the full website is extracted.');
+    if (source === row) notify(t('Could not open this slide. Check that the full website is extracted.','示例加载失败，请刷新页面或检查离线文件是否完整。'));
   } finally {
     if (source === row) $('#studio').removeAttribute('aria-busy');
   }
@@ -88,29 +143,31 @@ function savedIndex() {
   return saved.findIndex(set => set.join() === colors.join());
 }
 
-function update() {
+function update(displayMode) {
   const index = savedIndex();
-  $('#save').textContent = index < 0 ? '♡ Save' : '♥ Saved';
+  $('#save').textContent = index < 0 ? t('♡ Save','♡ 收藏') : t('♥ Saved','♥ 已收藏');
   $('#save').setAttribute('aria-pressed',index >= 0);
   $('#rotate').disabled = colors.length < 2;
   $('#manual').hidden = true;
-  compare(colors.join() === figureColors[source.id].join() ? 'original' : 'edited');
+  compare(displayMode || (colors.join() === figureColors[source.id].join() ? 'original' : 'edited'));
 }
 
-function buildChips(name) {
-  $('#name').textContent = name;
+function buildChips(set,displayMode) {
+  activePalette = set;
+  $('#name').textContent = paletteName(set);
   $('#chips').replaceChildren();
   colors.forEach((hex,i) => {
     const wrap = document.createElement('div');
     wrap.className = 'chip';
-    wrap.innerHTML = `<input type="color" aria-label="Choose color ${i+1}">
-      <input class="hex" aria-label="Hex color ${i+1}" maxlength="7" spellcheck="false" pattern="#?[A-Fa-f0-9]{6}">`;
+    wrap.innerHTML = `<input type="color" aria-label="${t('Choose color','选择颜色')} ${i+1}">
+      <input class="hex" aria-label="${t('Hex color','十六进制色值')} ${i+1}" maxlength="7" spellcheck="false" pattern="#?[A-Fa-f0-9]{6}">`;
     const [pick, field] = wrap.children;
     pick.value = field.value = '#' + hex;
     const change = value => {
       if (!valid(value)) return;
       colors[i] = value.toUpperCase();
-      $('#name').textContent = 'Custom palette';
+      activePalette = 'custom';
+      $('#name').textContent = paletteName(activePalette);
       update();
     };
     pick.oninput = () => {
@@ -129,31 +186,32 @@ function buildChips(name) {
     field.onkeydown = event => { if (event.key === 'Enter') field.blur(); };
     $('#chips').append(wrap);
   });
-  update();
+  update(displayMode);
 }
 
 function reset(initial) {
   const original = figureColors[source.id];
   const custom = initial && initial.length === original.length && initial.every(valid);
   colors = custom ? initial.map(v=>v.toUpperCase()) : [...original];
-  buildChips(custom ? 'Custom palette' : 'Figure colors');
+  buildChips(custom ? 'custom' : 'original');
 }
 
 function applyPalette(set) {
   const original = figureColors[source.id];
   colors = original.map((c,i)=>set.colors[i] || c);
-  buildChips(set.name);
+  buildChips(set);
   $('#studio').scrollIntoView({block:'nearest'});
   if (set.colors.length !== colors.length) {
     const common = Math.min(colors.length,set.colors.length);
-    notify('Applied the first ' + common + ' colors. Extra fills keep their original colors.');
+    notify(t('Applied the first ' + common + ' colors. Other fills keep their original colors.',
+      '已套用前 ' + common + ' 种颜色，其余填充保留原色。'));
   }
 }
 
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
-    notify('Copied to clipboard');
+    notify(t('Copied to clipboard','已复制到剪贴板'));
   } catch {
     const field = $('#manual input');
     $('#manual').hidden = false;
@@ -179,9 +237,9 @@ function save() {
   else saved.unshift([...colors]);
   try {
     localStorage.setItem(storageKey,JSON.stringify(saved));
-    notify(index < 0 ? 'Saved in this browser' : 'Removed from saved palettes');
-  } catch { notify('Browser storage is unavailable. Changes last for this session.'); }
-  update();
+    notify(index < 0 ? t('Saved in this browser','已收藏到当前浏览器') : t('Removed from saved palettes','已取消收藏'));
+  } catch { notify(t('Browser storage is unavailable. Changes last for this session.','浏览器存储不可用，收藏仅在本次打开期间有效。')); }
+  update(mode);
   if (library === 'saved') showCards();
 }
 
@@ -195,12 +253,12 @@ function hue(hex) {
 }
 
 function showCards() {
-  $('#paper-tools').hidden = library !== 'paper';
+  $('#paper-hint').hidden = $('#paper-tools').hidden = library !== 'paper';
   const grid = $('#cards');
   grid.replaceChildren();
   let sets = designs;
   if (library === 'saved') sets = saved.map((list,i) =>
-    ({name:'Saved ' + (i+1), colors:list, note:'Apply to current figure'}));
+    ({number:i+1, colors:list, note:'Apply to current figure',zhNote:'套用到当前图'}));
   if (library === 'paper') {
     const q = $('#find').value.toLowerCase().trim().replace(/^#/,'');
     const filter = $('#hue').value;
@@ -233,27 +291,29 @@ function showCards() {
       ribbon.append(swatch);
     }
     const label = document.createElement('strong');
-    label.textContent = set.name;
+    label.textContent = paletteName(set);
     pick.append(ribbon,label);
     pick.onclick = set.row ? open : ()=>applyPalette(set);
     card.append(pick);
     if (set.row) {
       const actions = document.createElement('div');
       actions.className='row';
-      actions.innerHTML = '<a class="paper-link" target="_blank" rel="noopener">Paper ↗</a><button class="apply">Use colors</button>';
+      actions.innerHTML = '<a class="paper-link" target="_blank" rel="noopener"></a><button class="apply"></button>';
+      actions.querySelector('a').textContent = t('Paper ↗','原论文 ↗');
+      actions.querySelector('button').textContent = t('Use colors','套用配色');
       actions.querySelector('a').href = set.row.url;
       actions.querySelector('button').onclick = () => applyPalette(set);
       card.append(actions);
     } else {
       const note = document.createElement('small');
-      note.textContent = set.note;
+      note.textContent = t(set.note,set.zhNote);
       pick.append(note);
     }
     grid.append(card);
   }
   if (!sets.length) grid.innerHTML = library === 'saved'
-    ? '<p>Choose Save in the editor to keep a palette in this browser.</p>'
-    : '<p>No matching papers. Try another hue or a shorter search.</p>';
+    ? t('<p>Choose Save in the editor to keep a palette in this browser.</p>','<p>点击编辑区的「收藏」，把喜欢的色板保存在当前浏览器。</p>')
+    : t('<p>No matching papers. Try another hue or a shorter search.</p>','<p>没有匹配的论文，请换个色相或缩短关键词。</p>');
 }
 
 document.querySelectorAll('[data-section]').forEach(button => {
@@ -264,7 +324,15 @@ document.querySelectorAll('[data-section]').forEach(button => {
   };
 });
 $('#find').oninput = $('#hue').onchange = showCards;
-document.querySelector('[data-section="paper"]').textContent = 'From papers · ' + figures.length;
+document.querySelectorAll('[data-lang]').forEach(button => {
+  button.onclick = () => setLanguage(button.dataset.lang);
+});
+$('#browse').onclick = () => {
+  $('[data-section="paper"]').click();
+  $('.library').scrollIntoView({block:'start'});
+  $('#find').focus({preventScroll:true});
+};
+$('#try').onclick = () => applyPalette(designs.find(set => set.name === 'Rose quartz'));
 $('#original').onclick = () => compare('original');
 $('#edited').onclick = () => compare('edited');
 $('#gray').onchange = () => preview.classList.toggle('gray-preview',$('#gray').checked);
@@ -273,17 +341,17 @@ $('#preview').onclick = () => {
   zoom(preview);
 };
 $('#reset').onclick = () => reset();
-$('#rotate').onclick = () => { colors.unshift(colors.pop()); buildChips('Custom palette'); };
+$('#rotate').onclick = () => { colors.unshift(colors.pop()); buildChips('custom'); };
 $('#save').onclick = save;
 $('#copyColors').onclick = copyPalette;
 $('#share').onclick = () => {
   const hash = '#figure=' + source.id + '&colors=' + colors.join('-');
   if (location.protocol === 'file:') {
     location.hash = hash;
-    notify('Palette saved in the address bar. Bookmark it to reopen locally.');
-  } else copyText(location.origin + location.pathname + hash);
+    notify(t('Palette saved in the address bar. Bookmark it to reopen locally.','配色已写入地址栏，可以用浏览器书签保存。'));
+  } else copyText(location.origin + location.pathname + '?lang=' + language + hash);
 };
-if (location.protocol === 'file:') $('#share').textContent = 'Bookmark';
+translate();
 $('#prev').onclick = () => openFigure(figures[(figures.indexOf(source)+figures.length-1)%figures.length]);
 $('#next').onclick = () => openFigure(figures[(figures.indexOf(source)+1)%figures.length]);
 openFigure(figures.find(s=>s.id===params.get('figure')) || figures.find(s=>s.id==='002235') || figures[0],
