@@ -18,11 +18,15 @@ $('header').innerHTML = `<nav>
 <path d="M14 30C30 30 32 17 29 6" stroke="#5a78ff" stroke-width="3" fill="none"/>
 <path fill="#5a78ff" d="M25 2h8v8h-8zM11 26h8v8h-8z"/></svg>
 <span>Pixel2Primitives</span></a>
-<a href="index.html" ${benchmark || dataset || palettes?'':'aria-current="page"'}>Overview</a>
-<a href="benchmark.html" ${benchmark?'aria-current="page"':''}>Benchmark</a>
-<a href="dataset.html" ${dataset?'aria-current="page"':''}>Dataset</a>
-<a href="palettes.html" ${palettes?'aria-current="page"':''}>Palettes</a>
-<a class="github" data-link="github">GitHub ↗</a></nav>`;
+<a href="index.html" ${benchmark || dataset || palettes?'':'aria-current="page"'} data-zh="概览">Overview</a>
+<a href="benchmark.html" ${benchmark?'aria-current="page"':''} data-zh="评测集">Benchmark</a>
+<a href="dataset.html" ${dataset?'aria-current="page"':''} data-zh="数据集">Dataset</a>
+<a href="palettes.html" ${palettes?'aria-current="page"':''} data-zh="调色板">Palettes</a>
+<a class="github" data-link="github">GitHub ↗</a>
+<div class="languages" role="group" aria-label="Language / 语言">
+  <button lang="en" data-lang="en" aria-pressed="true">EN</button>
+  <button lang="zh-CN" data-lang="zh" aria-pressed="false">中文</button>
+</div></nav>`;
 $('footer').innerHTML = '<span>Pixel2Primitives · 2026</span><a data-link="paper">arXiv 2612.05044 ↗</a>';
 document.querySelectorAll('[data-link]').forEach(a => {
   a.href = links[a.dataset.link];
@@ -33,15 +37,77 @@ document.querySelectorAll('[data-link]').forEach(a => {
 const dialog = document.createElement('dialog');
 dialog.setAttribute('aria-labelledby', 'viewer-title');
 dialog.innerHTML = `<div class="viewer-bar"><strong id="viewer-title"></strong>
-  <button class="scale">Zoom in</button><button class="close" aria-label="Close">×</button></div>
+  <button class="scale">Zoom in</button><button class="close" aria-label="Close" data-zh-label="关闭">×</button></div>
   <div class="viewport" tabindex="0"><img></div>`;
 document.body.append(dialog);
+const languageKey = 'p2p.language';
+const requestedLanguage = new URLSearchParams(location.search).get('lang');
+function readLanguage(store,key) {
+  try {
+    const value = window[store].getItem(key);
+    if (value === 'zh' || value === 'en') return value;
+  } catch { /* Language links still work without storage. */ }
+}
+const isHistoryVisit = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+const lastSelection = () => readLanguage('sessionStorage',languageKey);
+let language = (isHistoryVisit && lastSelection()) ||
+  (['zh','en'].includes(requestedLanguage) && requestedLanguage) ||
+  readLanguage('localStorage',languageKey) || readLanguage('localStorage','p2p.paletteLanguage') ||
+  (navigator.language.startsWith('zh') ? 'zh' : 'en');
+const t = (en,zh) => language === 'zh' ? zh : en;
+
+function pageLink(href) {
+  const url = new URL(href,location.href);
+  url.searchParams.set('lang',language);
+  return url.href;
+}
+
+// Keep the English markup as the fallback. Only translate leaf text and attributes.
+const translations = [];
+for (const [data,attribute] of [['zh',null],['zh-label','aria-label'],['zh-alt','alt'],['zh-placeholder','placeholder']]) {
+  for (const el of document.querySelectorAll('[data-'+data+']')) {
+    const en = attribute ? el.getAttribute(attribute) : el.textContent;
+    const zh = el.getAttribute('data-'+data);
+    translations.push(() => {
+      if (attribute) el.setAttribute(attribute,t(en,zh));
+      else el.textContent = t(en,zh);
+    });
+  }
+}
+const localLinks = [...document.querySelectorAll('a[href]')].filter(link =>
+  /^[\w-]+\.html(?:[?#]|$)/.test(link.getAttribute('href')));
+
+function applyLanguage() {
+  try { sessionStorage.setItem(languageKey,language); } catch {}
+  document.documentElement.lang = t('en','zh-CN');
+  for (const translate of translations) translate();
+  for (const btn of document.querySelectorAll('[data-lang]')) {
+    btn.setAttribute('aria-pressed',btn.dataset.lang === language);
+  }
+  for (const link of localLinks) link.href = pageLink(link.href);
+  document.dispatchEvent(new Event('p2p:language'));
+}
+function setLanguage(next) {
+  language = next;
+  try { localStorage.setItem(languageKey,language); } catch {}
+  if (location.protocol !== 'file:') history.replaceState(history.state,'',pageLink(location.href));
+  applyLanguage();
+}
+document.querySelectorAll('[data-lang]').forEach(btn => {
+  btn.onclick = () => setLanguage(btn.dataset.lang);
+});
+window.addEventListener('pageshow',event => {
+  const previous = lastSelection();
+  if (event.persisted && previous && previous !== language) setLanguage(previous);
+});
+if (isHistoryVisit && requestedLanguage !== language) setLanguage(language);
+else applyLanguage();
+
 const viewport = dialog.querySelector('.viewport');
 const scale = dialog.querySelector('.scale');
 function setZoom(expanded) {
   viewport.classList.toggle('expanded', expanded);
-  scale.textContent = document.documentElement.lang === 'zh-CN'
-    ? (expanded ? '适应窗口' : '放大') : (expanded ? 'Fit' : 'Zoom in');
+  scale.textContent = expanded ? t('Fit','适应窗口') : t('Zoom in','放大');
   viewport.scrollTo(0,0);
 }
 dialog.querySelector('.close').onclick = () => dialog.close();
@@ -59,8 +125,8 @@ function zoom(img) {
 function pair(container, item) {
   container.innerHTML = ['source','render'].map((type,i) => `
     <button class="figure ${type}">
-      <span>${i?'PowerPoint reconstruction':'Original image'}<b aria-hidden="true">⤢</b></span>
-      <img src="assets/${item.id}-${type}.webp" alt="${i?'PPTX render':'Input'} · ${item.title}">
+      <span>${i?t('PowerPoint reconstruction','PowerPoint 重建结果'):t('Original image','原图')}<b aria-hidden="true">⤢</b></span>
+      <img src="assets/${item.id}-${type}.webp" alt="${i?t('PPTX render','PPTX 渲染图'):t('Input','原图')} · ${item.title}">
     </button>`).join('');
   container.querySelectorAll('button').forEach(b => b.onclick = () => zoom(b.querySelector('img')));
 }
@@ -94,11 +160,12 @@ function overview() {
   $('#prev').onclick = ()=>show(current-1);
   $('#next').onclick = ()=>show(current+1);
   show(0);
+  document.addEventListener('p2p:language',()=>show(current));
   document.querySelectorAll('.enlarge').forEach(button => {
     button.onclick = () => zoom(button.querySelector('img'));
   });
   $('pre').textContent = `@article{yin2026pixel2primitives,
-  title = {Pixel2Primitives: ${$('.hero h2').textContent}},
+  title = {Pixel2Primitives: Geometry-Aware Reconstruction of Editable Scientific Figures},
   author = {${authors.map(a=>a[0]).join(' and ')}},
   journal = {arXiv preprint arXiv:2612.05044},
   year = {2026},
@@ -108,41 +175,50 @@ function overview() {
     const btn = e.currentTarget;
     try {
       await navigator.clipboard.writeText($('pre').textContent);
-      btn.textContent = 'Copied!';
+      btn.textContent = t('Copied!','已复制');
     } catch {
       const range = document.createRange();
       range.selectNodeContents($('pre'));
       getSelection().removeAllRanges();
       getSelection().addRange(range);
-      btn.textContent = 'Selected · copy manually';
+      btn.textContent = t('Selected · copy manually','已选中，请手动复制');
     }
-    setTimeout(()=>btn.textContent='Copy BibTeX',2500);
+    setTimeout(()=>btn.textContent=t('Copy BibTeX','复制 BibTeX'),2500);
   };
 }
 function bench() {
   const levels = [['Easy','0–5'],['Mid','6–8'],['Hard','9–12']];
-  function filter(n) {
+  let levelIndex = 0, exampleIndex = 0;
+  function filter(n,selected=0) {
+    levelIndex = n;
     const [level,range] = levels[n];
     mark($('.tabs'),n);
-    $('#range').textContent = 'Difficulty score ' + range + ' / 12 · Selected examples';
+    $('#range').textContent = t('Difficulty score ' + range + ' / 12 · Selected examples','难度评分 ' + range + ' / 12 · 精选示例');
     $('.grid').replaceChildren();
     const items = examples.filter(x=>x.level===level.toLowerCase());
     function show(i) {
+      exampleIndex = i;
       const item = items[i];
       mark($('.grid'),i);
-      $('#detail').innerHTML = `<h2>${item.title}</h2><p class="note">P2PBench #${item.id} · Difficulty ${item.score}/12</p><div class="pair"></div>`;
+      $('#detail').innerHTML = `<h2>${item.title}</h2><p class="note">P2PBench #${item.id} · ${t('Difficulty','难度评分')} ${item.score}/12</p><div class="pair"></div>`;
       pair($('.pair'),item);
     }
     items.forEach((item,i) => choice($('.grid'),item,()=>show(i)));
-    show(0);
+    show(selected);
   }
-  levels.forEach(([level],i)=>{
+  levels.forEach((_,i)=>{
     const b = document.createElement('button');
-    b.textContent=level;
     b.onclick=()=>filter(i);
     $('.tabs').append(b);
   });
-  filter(0);
+  function renderBenchmark() {
+    levels.forEach(([level],i) => {
+      $('.tabs').children[i].textContent = t(level,['简单','中等','困难'][i]);
+    });
+    filter(levelIndex,exampleIndex);
+  }
+  document.addEventListener('p2p:language',renderBenchmark);
+  renderBenchmark();
 }
 if (benchmark) bench();
 else if (!dataset && !palettes) overview();

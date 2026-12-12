@@ -21,52 +21,23 @@ const preview = $('#slide');
 let source, colors, svg, mode, previewUrl, timer, library = 'design';
 let saved = [];
 let activePalette;
-const languageKey = 'p2p.paletteLanguage';
-const requestedLanguage = new URLSearchParams(location.search).get('lang');
-let language;
-try { language = localStorage.getItem(languageKey); } catch {}
-if (['en','zh'].includes(requestedLanguage)) language = requestedLanguage;
-if (!['en','zh'].includes(language)) language = navigator.language.startsWith('zh') ? 'zh' : 'en';
-const t = (en,zh) => language === 'zh' ? zh : en;
+function datasetLink(row) {
+  return pageLink('dataset.html#figure=' + row.id);
+}
 
-const translated = [...document.querySelectorAll('[data-zh]')].map(el => [el,el.textContent]);
-const labels = [...document.querySelectorAll('[data-zh-label]')].map(el => [el,el.getAttribute('aria-label')]);
-
-function translate() {
-  document.documentElement.lang = t('en','zh-CN');
-  document.title = t('Figure palettes','科研调色板') + ' · Pixel2Primitives';
-  for (const [el,en] of translated) el.textContent = t(en,el.dataset.zh);
-  for (const [el,en] of labels) el.setAttribute('aria-label',t(en,el.dataset.zhLabel));
-  for (const btn of document.querySelectorAll('[data-lang]')) {
-    btn.setAttribute('aria-pressed',btn.dataset.lang === language);
-  }
-  for (const [href,en,zh] of [['index','Overview','概览'],['benchmark','Benchmark','评测集'],
-    ['dataset','Dataset','数据集'],['palettes','Palettes','调色板']]) {
-    const link = $('nav a:not(.brand)[href="'+href+'.html"]');
-    if (link) link.textContent = t(en,zh);
-  }
-  dialog.querySelector('.close').setAttribute('aria-label',t('Close','关闭'));
+function translatePalette() {
+  if (source) $('#reference').href = datasetLink(source);
   $('#rotate').title = t('Cycle colors between the fills','依次轮换各组填充色');
-  $('#find').placeholder = t('Paper, venue or ID','论文标题、会议或编号');
   $('[data-section="paper"]').textContent = t('From papers','论文配色') + ' · ' + figures.length;
   $('#share').textContent = location.protocol === 'file:' ? t('Bookmark','保存到地址栏') : t('Copy link','复制链接');
   $('#message').textContent = '';
 }
 
-function setLanguage(next) {
-  if (language === next) return;
-  language = next;
-  try { localStorage.setItem(languageKey,language); } catch {}
-  if (location.protocol !== 'file:') {
-    const url = new URL(location.href);
-    url.searchParams.set('lang',language);
-    history.replaceState(null,'',url);
-  }
-  translate();
-  const currentMode = mode;
-  buildChips(activePalette,currentMode);
+document.addEventListener('p2p:language', () => {
+  translatePalette();
+  buildChips(activePalette,mode);
   showCards();
-}
+});
 
 function paletteName(set) {
   if (set === 'original') return t('Figure colors','原图配色');
@@ -105,7 +76,7 @@ async function openFigure(row, initial) {
   $('#studio').setAttribute('aria-busy','true');
   $('#preview').disabled = true;
   $('#reference').textContent = row.venue + ' ' + row.year + ' · #' + row.id + ' ↗';
-  $('#reference').href = 'dataset.html#figure=' + row.id;
+  $('#reference').href = datasetLink(row);
   $('#title').textContent = $('#title').title = row.title;
   preview.alt = row.title;
   reset(initial);
@@ -324,9 +295,6 @@ document.querySelectorAll('[data-section]').forEach(button => {
   };
 });
 $('#find').oninput = $('#hue').onchange = showCards;
-document.querySelectorAll('[data-lang]').forEach(button => {
-  button.onclick = () => setLanguage(button.dataset.lang);
-});
 $('#browse').onclick = () => {
   $('[data-section="paper"]').click();
   $('.library').scrollIntoView({block:'start'});
@@ -351,7 +319,7 @@ $('#share').onclick = () => {
     notify(t('Palette saved in the address bar. Bookmark it to reopen locally.','配色已写入地址栏，可以用浏览器书签保存。'));
   } else copyText(location.origin + location.pathname + '?lang=' + language + hash);
 };
-translate();
+translatePalette();
 $('#prev').onclick = () => openFigure(figures[(figures.indexOf(source)+figures.length-1)%figures.length]);
 $('#next').onclick = () => openFigure(figures[(figures.indexOf(source)+1)%figures.length]);
 openFigure(figures.find(s=>s.id===params.get('figure')) || figures.find(s=>s.id==='002235') || figures[0],

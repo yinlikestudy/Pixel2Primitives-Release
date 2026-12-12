@@ -8,10 +8,16 @@ a:hover,summary:hover,button:hover{color:var(--blue)}
 header{border-bottom:1px solid var(--line)}
 nav,footer,main{width:min(1120px,92%);margin:auto}
 nav,.brand,footer,.actions,.controls,.thumbs,.tabs,.callout,.viewer-bar,.figure span{display:flex;align-items:center}
-nav{min-height:72px;gap:32px;font-size:15px;font-weight:600}
+nav{min-height:72px;gap:clamp(15px,2.3vw,30px);font-size:15px;font-weight:600}
 .brand{margin-right:auto;gap:10px;font-size:20px;letter-spacing:-.8px}
 [aria-current]{color:var(--blue)}
 .github,.actions a,.dark,#copy{padding:8px 19px;border-radius:24px;border:1px solid #dcdfea;font-size:15px;font-weight:600}
+.languages{display:flex;align-items:center;padding:4px;gap:2px;background:#f1f3fa;border-radius:24px;font-size:14px;flex:none}
+.languages button{min-width:48px;padding:4px 11px;border-radius:20px;color:#606780;white-space:nowrap}
+.languages button:hover,.languages [aria-pressed=true]{color:var(--blue)}
+.languages [aria-pressed=true]{background:white;box-shadow:0 2px 6px #30335d20}
+html:lang(zh) main .intro h1,html:lang(zh) main h2{letter-spacing:-.02em}
+html:lang(zh) article p{line-height:1.9}
 .hero{text-align:center;padding:48px 0 35px;position:relative;isolation:isolate}
 .hero:before,.hero:after{content:"";position:absolute;z-index:-1;top:6%;width:19%;height:78%;background:radial-gradient(circle,#ff7596 1.3px,transparent 1.6px) 0 0 / 16px 16px;mask-image:radial-gradient(ellipse at center,#0007,transparent 72%);left:-4%}
 .hero:after{left:auto;right:-4%;filter:hue-rotate(255deg)}
@@ -91,20 +97,31 @@ dialog::backdrop{background:#10142bbc}
 .viewport img{max-height:72dvh;cursor:zoom-in}
 .viewport.expanded img{width:max(200%,1450px);max-height:none;cursor:zoom-out}
 body:has(dialog[open]){overflow:hidden}
+@media(max-width:960px){
+nav{gap:16px}.brand span{display:none}
+}
 @media(max-width:820px){
 .story{padding-top:30px;margin-bottom:32px}
 .viewer-bar strong{font-size:13px}
-nav{gap:18px}.brand span{display:none}.hero{padding:34px 0 26px}.authors{font-size:14px}
+.hero{padding:34px 0 26px}.authors{font-size:14px}
 .figure{padding:12px}.figure span{font-size:13px}.pair{gap:10px}
 .callout{flex-wrap:wrap}.hero:before,.hero:after{display:none}
+}
+@media(max-width:680px){
+nav{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:8px 4px;font-size:14px;min-height:0;padding:12px 0 8px}
+nav>a:not(.brand,.github){grid-row:2;text-align:center;padding:4px 0}
+.brand{grid-column:1/3;grid-row:1;margin:0;font-size:16px;gap:5px}
+.brand span{display:inline}
+.brand svg{width:25px;height:28px}
+.github{grid-column:3;grid-row:1;justify-self:end;font-size:12px;padding:5px 8px;white-space:nowrap}
+.languages{grid-column:4;grid-row:1;justify-self:end;font-size:12px;padding:3px}
+.languages button{min-width:34px;padding:4px 6px}
 }
 @media(max-width:620px){
 .paper-figure{margin-top:16px}
 figcaption{font-size:13px;text-align:left;margin-top:12px}
 dialog{padding:10px}
 .viewer-bar strong{max-height:15dvh;overflow:auto}
-nav{gap:0;justify-content:space-between;font-size:12px;min-height:58px}
-.brand{margin:0}.brand svg{width:26px}.github{font-size:12px;padding:6px 8px}
 h1{font-size:11.8vw}.hero h2{font-size:20px;margin-top:7px}
 .authors{font-size:13px;line-height:1.65;margin:16px auto 9px}
 .authors span{margin:0 2px}sup{font-size:9px}
@@ -120,4 +137,4 @@ article p,#bench .hero p{font-size:15px}footer{font-size:12px}pre{font-size:12px
 .browse-data{color:var(--blue);font-weight:600}
 .color-link{display:flex;align-items:center;gap:10px;width:fit-content;margin:20px auto 0;color:var(--blue);font-size:15px;font-weight:600}
 .color-link:before{content:"";background:#ff637c;border-radius:50%;width:12px;height:12px;box-shadow:9px 0 #f9bf67,18px 0 #55baaa,27px 0 #7186ff;margin-right:27px;flex-shrink:0}
-@media(max-width:370px){nav{font-size:11px}.github{font-size:11px;padding:5px}.brand svg{width:21px}.color-link{font-size:13px}}
+@media(max-width:380px){nav{font-size:12px}.brand{font-size:14px}.github{font-size:11px;padding:5px}.brand svg{width:21px}.color-link{font-size:13px}}

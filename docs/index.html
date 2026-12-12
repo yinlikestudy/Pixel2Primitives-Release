@@ -3,81 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pixel2Primitives · Editable Scientific Figures</title>
-<link rel="stylesheet" href="style.css?v=contact2">
+<title data-zh="Pixel2Primitives · 可编辑科研图重建">Pixel2Primitives · Editable Scientific Figures</title>
+<link rel="stylesheet" href="style.css?v=i18n1">
 <script defer src="examples.js"></script>
-<script defer src="site.js?v=contact2"></script>
+<script defer src="site.js?v=i18n1"></script>
 </head>
 <body>
 <header></header>
 <main>
 <section class="hero">
 <h1>Pixel2Primitives</h1>
-<h2>Geometry-Aware Reconstruction of Editable Scientific Figures</h2>
+<h2 data-zh="基于几何感知的可编辑科研图重建">Geometry-Aware Reconstruction of Editable Scientific Figures</h2>
 <div class="authors"></div>
-<details><summary>Affiliations and contributions</summary>
-<p><sup>1</sup> Nanjing University &nbsp; <sup>2</sup> Xi’an Jiaotong University &nbsp; <sup>3</sup> Shanghai Jiao Tong University<br>
-<sup>4</sup> Xiamen University &nbsp; <sup>5</sup> Fudan University &nbsp; <sup>6</sup> SenseTime &nbsp; <sup>7</sup> Shanghai Artificial Intelligence Laboratory<br>
-* Equal contribution &nbsp; † Corresponding authors</p></details>
-<div class="actions"><a class="dark" data-link="paper">Read paper ↗</a><a data-link="pdf">PDF ↓</a><a href="#citation">Cite</a></div>
-<p class="contact" id="contact">Contact us at <a href="mailto:2195160861@qq.com">2195160861@qq.com</a></p>
+<details><summary data-zh="作者单位与贡献说明">Affiliations and contributions</summary>
+<p><sup>1</sup> <span data-zh="南京大学">Nanjing University</span> &nbsp; <sup>2</sup> <span data-zh="西安交通大学">Xi’an Jiaotong University</span> &nbsp; <sup>3</sup> <span data-zh="上海交通大学">Shanghai Jiao Tong University</span><br>
+<sup>4</sup> <span data-zh="厦门大学">Xiamen University</span> &nbsp; <sup>5</sup> <span data-zh="复旦大学">Fudan University</span> &nbsp; <sup>6</sup> <span data-zh="商汤科技">SenseTime</span> &nbsp; <sup>7</sup> <span data-zh="上海人工智能实验室">Shanghai Artificial Intelligence Laboratory</span><br>
+* <span data-zh="共同贡献">Equal contribution</span> &nbsp; † <span data-zh="通讯作者">Corresponding authors</span></p></details>
+<div class="actions"><a class="dark" data-link="paper" data-zh="阅读论文 ↗">Read paper ↗</a><a data-link="pdf">PDF ↓</a><a href="#citation" data-zh="引用">Cite</a></div>
+<p class="contact" id="contact"><span data-zh="联系我们">Contact us at</span> <a href="mailto:2195160861@qq.com">2195160861@qq.com</a></p>
 </section>
-<section id="demo" aria-label="Reconstruction examples">
-<h2>From image to PowerPoint</h2>
-<p class="note">Pick a figure to compare the input with its reconstructed slide.</p>
+<section id="demo" aria-label="Reconstruction examples" data-zh-label="重建示例">
+<h2 data-zh="从图片到可编辑的 PowerPoint">From image to PowerPoint</h2>
+<p class="note" data-zh="选择下方缩略图，对比原图和重建后的幻灯片。">Pick a figure to compare the input with its reconstructed slide.</p>
 <div class="pair"></div>
-<div class="controls"><button id="prev" aria-label="Previous example">←</button><div class="thumbs"></div><button id="next" aria-label="Next example">→</button></div>
+<div class="controls"><button id="prev" aria-label="Previous example" data-zh-label="上一张示例">←</button><div class="thumbs"></div><button id="next" aria-label="Next example" data-zh-label="下一张示例">→</button></div>
 <p id="caption" aria-live="polite"></p>
-<a class="color-link" href="palettes.html">Explore figure palettes &amp; recolor a slide →</a>
+<a class="color-link" href="palettes.html" data-zh="打开科研调色板，给示例图换色 →">Explore figure palettes &amp; recolor a slide →</a>
 </section>
 <article>
 <section class="story" id="abstract">
-  <h2>Abstract</h2>
-  <p>Rasterized scientific figures preserve visual appearance but lack the object structure needed for editing, and existing image-to-code methods struggle to reconcile high visual fidelity with element-level editability. We present Pixel2Primitives, a geometry-aware agentic framework that reconstructs raster scientific figures as PowerPoint slides composed of native, editable elements. A domain-adapted SAM proposes element regions, which a VLM organizes into reconstruction tasks. To decouple visual perception from geometric construction, shapes and connectors are represented as hierarchies of parts, paths, and sample points. A VLM-based critic inspects the predicted geometry overlaid on image crops to correct geometric and structural errors, and numerical fitting then converts the refined observations into parameterized primitives and curves.</p>
-  <p>We also build a scalable data engine that groups fragmented drawing paths in vector PDFs into coherent elements, yielding 98,861 figures with element-level annotations and editable PowerPoint reconstructions. We further introduce P2PBench, a benchmark of 150 scientific figures with expert-verified PowerPoint ground truth, to evaluate visual fidelity and element-level editability across text, shapes, and connections. Extensive experiments show that Pixel2Primitives substantially outperforms existing methods on both criteria.</p>
+  <h2 data-zh="摘要">Abstract</h2>
+  <p data-zh="科研图转成位图后保留了外观，却丢失了编辑所需的对象结构。现有图像转代码方法难以兼顾视觉还原度和元素级可编辑性。为此，我们提出了 Pixel2Primitives，一种具备几何感知能力的智能体框架，能将科研位图重建为由原生可编辑元素组成的 PowerPoint 幻灯片。经过领域适配的 SAM 先提取候选元素区域，视觉语言模型（VLM）再将这些区域组织成重建任务。为了将视觉感知与几何构造分开，我们用部件、路径和采样点分层表示形状与连接线。视觉语言模型将预测的几何轮廓叠加在局部原图上进行检查，纠正几何和结构错误。最后，通过数值拟合，将修正后的观测结果转换为参数化图元和曲线。">Rasterized scientific figures preserve visual appearance but lack the object structure needed for editing, and existing image-to-code methods struggle to reconcile high visual fidelity with element-level editability. We present Pixel2Primitives, a geometry-aware agentic framework that reconstructs raster scientific figures as PowerPoint slides composed of native, editable elements. A domain-adapted SAM proposes element regions, which a VLM organizes into reconstruction tasks. To decouple visual perception from geometric construction, shapes and connectors are represented as hierarchies of parts, paths, and sample points. A VLM-based critic inspects the predicted geometry overlaid on image crops to correct geometric and structural errors, and numerical fitting then converts the refined observations into parameterized primitives and curves.</p>
+  <p data-zh="我们还构建了一套可扩展的数据处理流程，将矢量 PDF 中零散的绘制路径组合成完整元素，得到 98,861 张带有元素级标注和可编辑 PowerPoint 重建结果的科研图。我们进一步推出 P2PBench，包含 150 张科研图及经专家核验的 PowerPoint 参考文件，用于评估文字、形状和连接线的视觉还原度与元素级可编辑性。大量实验表明，Pixel2Primitives 在这两项指标上均显著优于现有方法。">We also build a scalable data engine that groups fragmented drawing paths in vector PDFs into coherent elements, yielding 98,861 figures with element-level annotations and editable PowerPoint reconstructions. We further introduce P2PBench, a benchmark of 150 scientific figures with expert-verified PowerPoint ground truth, to evaluate visual fidelity and element-level editability across text, shapes, and connections. Extensive experiments show that Pixel2Primitives substantially outperforms existing methods on both criteria.</p>
 </section>
 <section class="story">
-  <h2>How reconstruction works</h2>
-  <p>Pixel2Primitives locates shapes, connectors, text and images in a diagram. It reconstructs each element separately, then assembles the slide in the original layer order.</p>
+  <h2 data-zh="重建流程">How reconstruction works</h2>
+  <p data-zh="Pixel2Primitives 先定位图中的形状、连接线、文字和图片，再逐个重建这些元素，最后按原图的图层顺序组装成幻灯片。">Pixel2Primitives locates shapes, connectors, text and images in a diagram. It reconstructs each element separately, then assembles the slide in the original layer order.</p>
   <figure class="paper-figure">
-    <button class="enlarge method" aria-label="Enlarge the reconstruction pipeline">
-      <img loading="lazy" src="assets/method.png" width="2045" height="682" alt="The reconstruction pipeline from localization to layered assembly">
+    <button class="enlarge method" aria-label="Enlarge the reconstruction pipeline" data-zh-label="放大重建流程图">
+      <img loading="lazy" src="assets/method.png" width="2045" height="682" alt="The reconstruction pipeline from localization to layered assembly" data-zh-alt="从元素定位到分层组装的重建流程">
     </button>
-    <figcaption><a href="https://arxiv.org/html/2612.05044v1#S3.F2">Fig. 2 ↗</a>Each element type follows its own reconstruction path.</figcaption>
+    <figcaption><a href="https://arxiv.org/html/2612.05044v1#S3.F2" data-zh="图 2 ↗">Fig. 2 ↗</a><span data-zh="不同类型的元素采用不同的重建流程。">Each element type follows its own reconstruction path.</span></figcaption>
   </figure>
 </section>
 <section class="story">
-  <h2>Comparing reconstructions</h2>
-  <p>Follow each row from the reference on the left to Pixel2Primitives on the right. Red boxes highlight differences in the other methods, including reversed arrows and missing elements.</p>
+  <h2 data-zh="不同方法的重建效果">Comparing reconstructions</h2>
+  <p data-zh="每行最左侧是参考图，最右侧是 Pixel2Primitives 的结果。红框标出了其他方法中箭头方向颠倒、元素缺失等问题。">Follow each row from the reference on the left to Pixel2Primitives on the right. Red boxes highlight differences in the other methods, including reversed arrows and missing elements.</p>
   <figure class="paper-figure">
-    <button class="enlarge" aria-label="Enlarge the comparison across methods">
-      <img loading="lazy" src="assets/paper/comparison.png" width="2988" height="1488" alt="Four P2PBench figures reconstructed by DrawAI, AutoFigure-Edit, a code agent and Pixel2Primitives">
+    <button class="enlarge" aria-label="Enlarge the comparison across methods" data-zh-label="放大不同方法的对比图">
+      <img loading="lazy" src="assets/paper/comparison.png" width="2988" height="1488" alt="Four P2PBench figures reconstructed by DrawAI, AutoFigure-Edit, a code agent and Pixel2Primitives" data-zh-alt="DrawAI、AutoFigure-Edit、代码智能体和 Pixel2Primitives 在四张 P2PBench 科研图上的重建结果">
     </button>
-    <figcaption><a href="https://arxiv.org/pdf/2612.05044v1#page=1">Fig. 1 ↗</a>Rows (a) and (b) use GPT-5.6 Sol. Rows (c) and (d) use GLM-5.3 Flash.</figcaption>
+    <figcaption><a href="https://arxiv.org/pdf/2612.05044v1#page=1" data-zh="图 1 ↗">Fig. 1 ↗</a><span data-zh="第（a）、（b）行使用 GPT-5.6 Sol，第（c）、（d）行使用 GLM-5.3 Flash。">Rows (a) and (b) use GPT-5.6 Sol. Rows (c) and (d) use GLM-5.3 Flash.</span></figcaption>
   </figure>
 </section>
 <section class="story" id="cost">
-  <h2>Reconstruction cost and quality</h2>
-  <p>The horizontal axis shows the total cost of reconstructing all 150 P2PBench figures. The triangles mark Pixel2Primitives with GLM-5.3 Flash ($104.72) and GPT-5.6 Sol ($210.56).</p>
+  <h2 data-zh="重建成本与质量">Reconstruction cost and quality</h2>
+  <p data-zh="横轴表示重建 P2PBench 全部 150 张图的总成本。两个三角形分别表示 Pixel2Primitives 使用 GLM-5.3 Flash（104.72 美元）和 GPT-5.6 Sol（210.56 美元）的结果。">The horizontal axis shows the total cost of reconstructing all 150 P2PBench figures. The triangles mark Pixel2Primitives with GLM-5.3 Flash ($104.72) and GPT-5.6 Sol ($210.56).</p>
   <figure class="paper-figure">
-    <button class="enlarge" aria-label="Enlarge the cost and quality plots">
-      <img loading="lazy" src="assets/paper/p2p-cost-quality.svg" width="1001" height="319" alt="Total reconstruction cost in US dollars versus overall fidelity and editability">
+    <button class="enlarge" aria-label="Enlarge the cost and quality plots" data-zh-label="放大成本与质量图表">
+      <img loading="lazy" src="assets/paper/p2p-cost-quality.svg" width="1001" height="319" alt="Total reconstruction cost in US dollars versus overall fidelity and editability" data-zh-alt="重建总成本（美元）与整体还原度和可编辑性的关系">
     </button>
-    <figcaption><a href="https://arxiv.org/html/2612.05044v1#as1_A4.F4">Fig. S4 ↗</a>Higher points indicate better scores. Points farther left cost less.</figcaption>
+    <figcaption><a href="https://arxiv.org/html/2612.05044v1#as1_A4.F4" data-zh="图 S4 ↗">Fig. S4 ↗</a><span data-zh="位置越高，得分越高。越靠左，成本越低。">Higher points indicate better scores. Points farther left cost less.</span></figcaption>
   </figure>
 </section>
 <section class="story">
-  <h2>From vector PDFs to training data</h2>
-  <p>The data pipeline groups drawing fragments into individual objects. It pairs 98,861 scientific figures with element annotations and editable PowerPoint slides. <a class="browse-data" href="dataset.html">Browse dataset samples →</a></p>
+  <h2 data-zh="从矢量 PDF 构建训练数据">From vector PDFs to training data</h2>
+  <p><span data-zh="我们将零散的绘图路径组合成独立对象，为 98,861 张科研图生成元素标注和可编辑的 PowerPoint 幻灯片。">The data pipeline groups drawing fragments into individual objects. It pairs 98,861 scientific figures with element annotations and editable PowerPoint slides.</span> <a class="browse-data" href="dataset.html" data-zh="浏览数据集样例 →">Browse dataset samples →</a></p>
   <figure class="paper-figure">
-    <button class="enlarge" aria-label="Enlarge the data and benchmark diagram">
-      <img loading="lazy" src="assets/paper/data-engine.png" width="1601" height="750" alt="Figure collection, PowerPoint reconstruction, annotation and P2PBench evaluation">
+    <button class="enlarge" aria-label="Enlarge the data and benchmark diagram" data-zh-label="放大数据构建与评测流程图">
+      <img loading="lazy" src="assets/paper/data-engine.png" width="1601" height="750" alt="Figure collection, PowerPoint reconstruction, annotation and P2PBench evaluation" data-zh-alt="训练数据构建、科研图重建、标注与 P2PBench 评测流程">
     </button>
-    <figcaption><a href="https://arxiv.org/html/2612.05044v1#S4.F3">Fig. 3 ↗</a>Panels A and B show training data preparation. Panel C shows how P2PBench evaluates fidelity and editability.</figcaption>
+    <figcaption><a href="https://arxiv.org/html/2612.05044v1#S4.F3" data-zh="图 3 ↗">Fig. 3 ↗</a><span data-zh="A、B 展示训练数据的构建过程，C 展示 P2PBench 的评测流程。">Panels A and B show training data preparation. Panel C shows how P2PBench evaluates fidelity and editability.</span></figcaption>
   </figure>
-  <div class="callout"><div><h2>P2PBench</h2><p>150 scientific figures across three difficulty levels.</p></div><a class="dark" href="benchmark.html">Explore benchmark →</a></div>
+  <div class="callout"><div><h2>P2PBench</h2><p data-zh="150 张科研图，分为简单、中等、困难三个等级。">150 scientific figures across three difficulty levels.</p></div><a class="dark" href="benchmark.html" data-zh="查看评测集 →">Explore benchmark →</a></div>
 </section>
-<section id="citation"><button id="copy">Copy BibTeX</button><h2>Citation</h2><pre></pre></section>
+<section id="citation"><button id="copy" data-zh="复制 BibTeX">Copy BibTeX</button><h2 data-zh="引用方式">Citation</h2><pre></pre></section>
 </article>
 </main>
 <footer></footer>

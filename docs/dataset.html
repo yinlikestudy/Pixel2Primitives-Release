@@ -3,50 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dataset · Pixel2Primitives</title>
-<link rel="stylesheet" href="style.css?v=contact2">
+<title data-zh="数据集 · Pixel2Primitives">Dataset · Pixel2Primitives</title>
+<link rel="stylesheet" href="style.css?v=i18n1">
 <link rel="stylesheet" href="dataset.css?v=contact2">
 <script defer src="samples.js"></script>
-<script defer src="site.js?v=contact2"></script>
-<script defer src="dataset.js"></script>
+<script defer src="site.js?v=i18n1"></script>
+<script defer src="dataset.js?v=i18n1"></script>
 </head>
 <body>
 <header></header>
 <main id="dataset">
   <section class="intro">
-    <h1>Dataset explorer</h1>
-    <p>Explore <strong id="total"></strong> training examples from our collection of 98,861 scientific figures.
-    <a data-link="dataEngine">How we built it ↗</a></p>
-    <p class="release-notice" id="release"><strong>The full dataset will be openly available soon.</strong>
-    For special requests, email us at <a href="mailto:2195160861@qq.com?subject=Pixel2Primitives%20dataset%20request">2195160861@qq.com</a>.</p>
+    <h1 data-zh="浏览数据集">Dataset explorer</h1>
+    <p><span data-zh="从 98,861 张科研图中精选了 ">Explore </span><strong id="total"></strong><span data-zh=" 条训练样例供预览。"> training examples from our collection of 98,861 scientific figures.</span>
+    <a data-link="dataEngine" data-zh="了解构建过程 ↗">How we built it ↗</a></p>
+    <p class="release-notice" id="release"><strong data-zh="完整数据集即将开源。">The full dataset will be openly available soon.</strong>
+    <span data-zh="如有特殊需求，欢迎联系">For special requests, email us at</span> <a href="mailto:2195160861@qq.com?subject=Pixel2Primitives%20dataset%20request">2195160861@qq.com</a><span data-zh="。">.</span></p>
   </section>
-  <section aria-label="Sample browser">
+  <section aria-label="Sample browser" data-zh-label="浏览样例">
     <div class="tools">
-      <input type="search" id="search" placeholder="Search by ID, paper or venue" aria-label="Search by ID, paper or venue">
-      <select id="venue" aria-label="Filter by venue"><option value="">All venues</option></select>
+      <input type="search" id="search" placeholder="Search by ID, paper or venue" data-zh-placeholder="搜索编号、论文标题或会议" aria-label="Search by ID, paper or venue" data-zh-label="搜索编号、论文标题或会议">
+      <select id="venue" aria-label="Filter by venue" data-zh-label="按会议筛选"><option value="" data-zh="全部会议">All venues</option></select>
       <span class="stepper">
-        <button id="previous" aria-label="Previous sample">←</button>
+        <button id="previous" aria-label="Previous sample" data-zh-label="上一条样例">←</button>
         <span id="position" aria-live="polite"></span>
-        <button id="next" aria-label="Next sample">→</button>
+        <button id="next" aria-label="Next sample" data-zh-label="下一条样例">→</button>
       </span>
     </div>
-    <div id="strip" aria-label="Sample thumbnails"></div>
-    <p id="empty" hidden>No matching samples. <button id="reset">Clear filters</button></p>
+    <div id="strip" aria-label="Sample thumbnails" data-zh-label="样例缩略图"></div>
+    <p id="empty" hidden><span data-zh="没有符合条件的样例。">No matching samples.</span> <button id="reset" data-zh="清除筛选">Clear filters</button></p>
   </section>
-  <section id="sample" aria-label="Selected sample">
+  <section id="sample" aria-label="Selected sample" data-zh-label="当前样例">
     <div class="byline">
       <div><span id="metadata"></span><h2><a id="paper-title" target="_blank" rel="noopener"></a></h2></div>
     </div>
     <div class="pair">
-      <button class="figure source"><span>Original figure <b aria-hidden="true">⤢</b></span><img alt="Original figure"></button>
-      <button class="figure render"><span>PowerPoint render <b aria-hidden="true">⤢</b></span><img alt="PowerPoint render"></button>
+      <button class="figure source"><span><strong data-zh="原图">Original figure</strong> <b aria-hidden="true">⤢</b></span><img alt="Original figure" data-zh-alt="原图"></button>
+      <button class="figure render"><span><strong data-zh="PowerPoint 渲染图">PowerPoint render</strong> <b aria-hidden="true">⤢</b></span><img alt="PowerPoint render" data-zh-alt="PowerPoint 渲染图"></button>
     </div>
-    <a id="recolor" class="color-link" href="palettes.html">Try new colors on this figure →</a>
-    <div class="annotation-heading"><h2>Element annotations</h2></div>
-    <p class="explanation">Toggle a category to inspect its bounding boxes. Labels are generated automatically and may contain errors.</p>
-    <div id="layers" aria-label="Show or hide element categories"></div>
+    <a id="recolor" class="color-link" href="palettes.html" data-zh="在调色板中给这张图换色 →">Try new colors on this figure →</a>
+    <div class="annotation-heading"><h2 data-zh="元素标注">Element annotations</h2></div>
+    <p class="explanation" data-zh="点击类别可显示或隐藏对应的标注框。标注由系统自动生成，可能存在误差。">Toggle a category to inspect its bounding boxes. Labels are generated automatically and may contain errors.</p>
+    <div id="layers" aria-label="Show or hide element categories" data-zh-label="显示或隐藏各类元素"></div>
     <div class="canvas">
-      <img id="underlay" alt="Original with automatic annotations">
+      <img id="underlay" alt="Original with automatic annotations" data-zh-alt="带自动标注的原图">
       <div id="boxes" aria-hidden="true"></div>
     </div>
     <div class="annotation-footer"><span id="count" aria-live="polite"></span></div>

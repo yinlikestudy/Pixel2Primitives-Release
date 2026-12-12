@@ -79,9 +79,6 @@ aside{background:#fafaff;font-size:14px}
 }
 
 /* Quick start */
-.heading{flex-wrap:wrap;gap:8px}
-.languages{flex:none}
-.languages button{min-width:50px}
 .steps{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:18px 0 0;padding:0}
 .steps li{display:flex;gap:11px;font-size:15px;line-height:1.5}
 .steps li:before{counter-increment:step;content:counter(step);display:grid;place-items:center;align-self:start;flex:none;width:26px;height:26px;background:#edf0ff;color:#4957d6;font-weight:700;border-radius:50%;font-size:14px}
@@ -94,7 +91,6 @@ aside{background:#fafaff;font-size:14px}
 .tips summary:after{white-space:nowrap;content:"\00a0＋"}
 .tips[open] summary:after{content:"\00a0−"}
 .hint{font-size:15px;color:var(--muted);margin:0 0 12px}
-html:lang(zh) .intro h1,html:lang(zh) #palettes h2{letter-spacing:-.025em}
 @media(max-width:900px){
   .steps{grid-template-columns:1fr;gap:8px;margin-top:12px}
   .steps p{display:inline;margin-left:6px}
@@ -104,7 +100,6 @@ html:lang(zh) .intro h1,html:lang(zh) #palettes h2{letter-spacing:-.025em}
 @media(max-width:620px){
   .intro{margin:18px 0 16px}
   .intro h1{font-size:clamp(27px,7.9vw,40px)}
-  .languages button{min-width:36px;padding:4px 7px}
   .steps li,.steps p,.tips,.hint{font-size:13px}
   .library .segmented{max-width:100%;gap:0}
   .library .segmented button{padding:6px 8px}

@@ -1,8 +1,8 @@
 const types = {
-  shape: ['Shapes', '#505bdf'],
-  line: ['Connections', '#df395d'],
-  text: ['Text', '#00897c'],
-  image: ['Images', '#b96b00']
+  shape: ['Shapes','形状', '#505bdf'],
+  line: ['Connections','连接线', '#df395d'],
+  text: ['Text','文字', '#00897c'],
+  image: ['Images','图片', '#b96b00']
 };
 const enabled = new Set(Object.keys(types));
 const asset = id => 'assets/dataset/' + id;
@@ -17,11 +17,11 @@ $('#total').textContent = samples.length;
 for (const name of [...new Set(samples.map(r => r.venue))].sort()) {
   venue.add(new Option(name, name));
 }
-for (const [type, [label, color]] of Object.entries(types)) {
+for (const [type, [,,color]] of Object.entries(types)) {
   const button = document.createElement('button');
   button.style.setProperty('--layer', color);
   button.dataset.type = type;
-  button.innerHTML = `<i></i>${label} <strong></strong>`;
+  button.innerHTML = '<i></i><span></span><strong></strong>';
   button.onclick = () => {
     if (enabled.has(type)) enabled.delete(type);
     else enabled.add(type);
@@ -49,7 +49,7 @@ function draw() {
     overlay.append(layer);
     visible += count;
   }
-  $('#count').textContent = visible + ' of ' + total + ' elements visible';
+  $('#count').textContent = t(visible + ' of ' + total + ' elements visible', '已显示 ' + visible + ' / ' + total + ' 个元素');
 }
 
 function selectSample(index) {
@@ -63,7 +63,7 @@ function selectSample(index) {
   $('#metadata').textContent = `#${row.id} · ${row.venue} ${row.year}`;
   $('#paper-title').textContent = row.title + ' ↗';
   $('#paper-title').href = row.url;
-  $('#recolor').href = 'palettes.html#figure=' + row.id;
+  $('#recolor').href = pageLink('palettes.html#figure=' + row.id);
   $('.source img').src = $('#underlay').src = base + '-preview.webp';
   $('.render img').src = base + '-ppt.webp';
   draw();
@@ -99,6 +99,17 @@ search.oninput = venue.onchange = filterSamples;
 for (const button of document.querySelectorAll('.figure')) {
   button.onclick = () => zoom(button.querySelector('img'));
 }
+function translateDataset() {
+  for (const button of $('#layers').children) {
+    const [en,zh] = types[button.dataset.type];
+    button.querySelector('span').textContent = t(en,zh);
+  }
+}
+document.addEventListener('p2p:language', () => {
+  translateDataset();
+  if (matches.length) draw();
+});
+translateDataset();
 filterSamples();
 const requested = samples.findIndex(row => row.id === new URLSearchParams(location.hash.slice(1)).get('figure'));
 if (requested >= 0) selectSample(requested);

@@ -3,26 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Figure palettes · Pixel2Primitives</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="palettes.css?v=2">
+<title data-zh="科研调色板 · Pixel2Primitives">Figure palettes · Pixel2Primitives</title>
+<link rel="stylesheet" href="style.css?v=i18n1">
+<link rel="stylesheet" href="palettes.css?v=i18n1">
 <script defer src="vendor/fflate/fflate.min.js"></script>
 <script defer src="samples.js"></script>
 <script defer src="palette-index.js"></script>
-<script defer src="site.js?v=palettes2"></script>
-<script defer src="palettes.js?v=2"></script>
+<script defer src="site.js?v=i18n1"></script>
+<script defer src="palettes.js?v=i18n1"></script>
 </head>
 <body>
 <header></header>
 <main id="palettes">
   <div class="intro">
-    <div class="row heading">
-      <h1 data-zh="科研调色板">Figure palettes</h1>
-      <div class="segmented languages" role="group" aria-label="Language / 语言">
-        <button lang="en" data-lang="en" aria-pressed="true">EN</button>
-        <button lang="zh-CN" data-lang="zh" aria-pressed="false">中文</button>
-      </div>
-    </div>
+    <h1 data-zh="科研调色板">Figure palettes</h1>
     <ol class="steps">
       <li><div><strong data-zh="选图或借用配色">Pick a figure or borrow colors</strong>
         <p><span data-zh="打开">In</span>
@@ -82,7 +76,7 @@
   </div>
   <p class="hint" id="paper-hint" hidden data-zh="点缩略图会切换示例。只想借用颜色？点「套用配色」，当前图保持不变。">Click a thumbnail to switch figures. To keep your figure and borrow another paper’s palette, click Use colors.</p>
   <div id="paper-tools" hidden>
-    <input type="search" id="find" placeholder="Paper, venue or ID" aria-label="Search papers" data-zh-label="搜索论文">
+    <input type="search" id="find" placeholder="Paper, venue or ID" data-zh-placeholder="论文标题、会议或编号" aria-label="Search papers" data-zh-label="搜索论文">
     <select id="hue" aria-label="Contains color" data-zh-label="筛选包含指定颜色的论文">
       <option value="" data-zh="全部色相">Any hue</option><option value="Red" data-zh="红色">Red</option><option value="Orange" data-zh="橙色">Orange</option><option value="Yellow" data-zh="黄色">Yellow</option>
       <option value="Green" data-zh="绿色">Green</option><option value="Teal" data-zh="青色">Teal</option><option value="Blue" data-zh="蓝色">Blue</option><option value="Purple" data-zh="紫色">Purple</option><option value="Pink" data-zh="粉色">Pink</option>
