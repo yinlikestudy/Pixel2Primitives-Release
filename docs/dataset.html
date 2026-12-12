@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dataset · Pixel2Primitives</title>
+<link rel="stylesheet" href="style.css?v=contact2">
+<link rel="stylesheet" href="dataset.css?v=contact2">
+<script defer src="samples.js"></script>
+<script defer src="site.js?v=contact2"></script>
+<script defer src="dataset.js"></script>
+</head>
+<body>
+<header></header>
+<main id="dataset">
+  <section class="intro">
+    <h1>Dataset explorer</h1>
+    <p>Explore <strong id="total"></strong> training examples from our collection of 98,861 scientific figures.
+    <a data-link="dataEngine">How we built it ↗</a></p>
+    <p class="release-notice" id="release"><strong>The full dataset will be openly available soon.</strong>
+    For special requests, email us at <a href="mailto:2195160861@qq.com?subject=Pixel2Primitives%20dataset%20request">2195160861@qq.com</a>.</p>
+  </section>
+  <section aria-label="Sample browser">
+    <div class="tools">
+      <input type="search" id="search" placeholder="Search by ID, paper or venue" aria-label="Search by ID, paper or venue">
+      <select id="venue" aria-label="Filter by venue"><option value="">All venues</option></select>
+      <span class="stepper">
+        <button id="previous" aria-label="Previous sample">←</button>
+        <span id="position" aria-live="polite"></span>
+        <button id="next" aria-label="Next sample">→</button>
+      </span>
+    </div>
+    <div id="strip" aria-label="Sample thumbnails"></div>
+    <p id="empty" hidden>No matching samples. <button id="reset">Clear filters</button></p>
+  </section>
+  <section id="sample" aria-label="Selected sample">
+    <div class="byline">
+      <div><span id="metadata"></span><h2><a id="paper-title" target="_blank" rel="noopener"></a></h2></div>
+    </div>
+    <div class="pair">
+      <button class="figure source"><span>Original figure <b aria-hidden="true">⤢</b></span><img alt="Original figure"></button>
+      <button class="figure render"><span>PowerPoint render <b aria-hidden="true">⤢</b></span><img alt="PowerPoint render"></button>
+    </div>
+    <a id="recolor" class="color-link" href="palettes.html">Try new colors on this figure →</a>
+    <div class="annotation-heading"><h2>Element annotations</h2></div>
+    <p class="explanation">Toggle a category to inspect its bounding boxes. Labels are generated automatically and may contain errors.</p>
+    <div id="layers" aria-label="Show or hide element categories"></div>
+    <div class="canvas">
+      <img id="underlay" alt="Original with automatic annotations">
+      <div id="boxes" aria-hidden="true"></div>
+    </div>
+    <div class="annotation-footer"><span id="count" aria-live="polite"></span></div>
+  </section>
+</main>
+<footer></footer>
+</body>
+</html>

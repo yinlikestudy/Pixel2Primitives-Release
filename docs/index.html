@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel2Primitives · Editable Scientific Figures</title>
+<link rel="stylesheet" href="style.css?v=contact2">
+<script defer src="examples.js"></script>
+<script defer src="site.js?v=contact2"></script>
+</head>
+<body>
+<header></header>
+<main>
+<section class="hero">
+<h1>Pixel2Primitives</h1>
+<h2>Geometry-Aware Reconstruction of Editable Scientific Figures</h2>
+<div class="authors"></div>
+<details><summary>Affiliations and contributions</summary>
+<p><sup>1</sup> Nanjing University &nbsp; <sup>2</sup> Xi’an Jiaotong University &nbsp; <sup>3</sup> Shanghai Jiao Tong University<br>
+<sup>4</sup> Xiamen University &nbsp; <sup>5</sup> Fudan University &nbsp; <sup>6</sup> SenseTime &nbsp; <sup>7</sup> Shanghai Artificial Intelligence Laboratory<br>
+* Equal contribution &nbsp; † Corresponding authors</p></details>
+<div class="actions"><a class="dark" data-link="paper">Read paper ↗</a><a data-link="pdf">PDF ↓</a><a href="#citation">Cite</a></div>
+<p class="contact" id="contact">Contact us at <a href="mailto:2195160861@qq.com">2195160861@qq.com</a></p>
+</section>
+<section id="demo" aria-label="Reconstruction examples">
+<h2>From image to PowerPoint</h2>
+<p class="note">Pick a figure to compare the input with its reconstructed slide.</p>
+<div class="pair"></div>
+<div class="controls"><button id="prev" aria-label="Previous example">←</button><div class="thumbs"></div><button id="next" aria-label="Next example">→</button></div>
+<p id="caption" aria-live="polite"></p>
+<a class="color-link" href="palettes.html">Explore figure palettes &amp; recolor a slide →</a>
+</section>
+<article>
+<section class="story" id="abstract">
+  <h2>Abstract</h2>
+  <p>Rasterized scientific figures preserve visual appearance but lack the object structure needed for editing, and existing image-to-code methods struggle to reconcile high visual fidelity with element-level editability. We present Pixel2Primitives, a geometry-aware agentic framework that reconstructs raster scientific figures as PowerPoint slides composed of native, editable elements. A domain-adapted SAM proposes element regions, which a VLM organizes into reconstruction tasks. To decouple visual perception from geometric construction, shapes and connectors are represented as hierarchies of parts, paths, and sample points. A VLM-based critic inspects the predicted geometry overlaid on image crops to correct geometric and structural errors, and numerical fitting then converts the refined observations into parameterized primitives and curves.</p>
+  <p>We also build a scalable data engine that groups fragmented drawing paths in vector PDFs into coherent elements, yielding 98,861 figures with element-level annotations and editable PowerPoint reconstructions. We further introduce P2PBench, a benchmark of 150 scientific figures with expert-verified PowerPoint ground truth, to evaluate visual fidelity and element-level editability across text, shapes, and connections. Extensive experiments show that Pixel2Primitives substantially outperforms existing methods on both criteria.</p>
+</section>
+<section class="story">
+  <h2>How reconstruction works</h2>
+  <p>Pixel2Primitives locates shapes, connectors, text and images in a diagram. It reconstructs each element separately, then assembles the slide in the original layer order.</p>
+  <figure class="paper-figure">
+    <button class="enlarge method" aria-label="Enlarge the reconstruction pipeline">
+      <img loading="lazy" src="assets/method.png" width="2045" height="682" alt="The reconstruction pipeline from localization to layered assembly">
+    </button>
+    <figcaption><a href="https://arxiv.org/html/2612.05044v1#S3.F2">Fig. 2 ↗</a>Each element type follows its own reconstruction path.</figcaption>
+  </figure>
+</section>
+<section class="story">
+  <h2>Comparing reconstructions</h2>
+  <p>Follow each row from the reference on the left to Pixel2Primitives on the right. Red boxes highlight differences in the other methods, including reversed arrows and missing elements.</p>
+  <figure class="paper-figure">
+    <button class="enlarge" aria-label="Enlarge the comparison across methods">
+      <img loading="lazy" src="assets/paper/comparison.png" width="2988" height="1488" alt="Four P2PBench figures reconstructed by DrawAI, AutoFigure-Edit, a code agent and Pixel2Primitives">
+    </button>
+    <figcaption><a href="https://arxiv.org/pdf/2612.05044v1#page=1">Fig. 1 ↗</a>Rows (a) and (b) use GPT-5.6 Sol. Rows (c) and (d) use GLM-5.3 Flash.</figcaption>
+  </figure>
+</section>
+<section class="story" id="cost">
+  <h2>Reconstruction cost and quality</h2>
+  <p>The horizontal axis shows the total cost of reconstructing all 150 P2PBench figures. The triangles mark Pixel2Primitives with GLM-5.3 Flash ($104.72) and GPT-5.6 Sol ($210.56).</p>
+  <figure class="paper-figure">
+    <button class="enlarge" aria-label="Enlarge the cost and quality plots">
+      <img loading="lazy" src="assets/paper/p2p-cost-quality.svg" width="1001" height="319" alt="Total reconstruction cost in US dollars versus overall fidelity and editability">
+    </button>
+    <figcaption><a href="https://arxiv.org/html/2612.05044v1#as1_A4.F4">Fig. S4 ↗</a>Higher points indicate better scores. Points farther left cost less.</figcaption>
+  </figure>
+</section>
+<section class="story">
+  <h2>From vector PDFs to training data</h2>
+  <p>The data pipeline groups drawing fragments into individual objects. It pairs 98,861 scientific figures with element annotations and editable PowerPoint slides. <a class="browse-data" href="dataset.html">Browse dataset samples →</a></p>
+  <figure class="paper-figure">
+    <button class="enlarge" aria-label="Enlarge the data and benchmark diagram">
+      <img loading="lazy" src="assets/paper/data-engine.png" width="1601" height="750" alt="Figure collection, PowerPoint reconstruction, annotation and P2PBench evaluation">
+    </button>
+    <figcaption><a href="https://arxiv.org/html/2612.05044v1#S4.F3">Fig. 3 ↗</a>Panels A and B show training data preparation. Panel C shows how P2PBench evaluates fidelity and editability.</figcaption>
+  </figure>
+  <div class="callout"><div><h2>P2PBench</h2><p>150 scientific figures across three difficulty levels.</p></div><a class="dark" href="benchmark.html">Explore benchmark →</a></div>
+</section>
+<section id="citation"><button id="copy">Copy BibTeX</button><h2>Citation</h2><pre></pre></section>
+</article>
+</main>
+<footer></footer>
+</body>
+</html>

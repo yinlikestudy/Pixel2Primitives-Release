@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figure palettes · Pixel2Primitives</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="palettes.css">
+<script defer src="vendor/fflate/fflate.min.js"></script>
+<script defer src="samples.js"></script>
+<script defer src="palette-index.js"></script>
+<script defer src="site.js"></script>
+<script defer src="palettes.js"></script>
+</head>
+<body>
+<header></header>
+<main id="palettes">
+  <div class="intro">
+    <h1>Figure palettes</h1>
+    <p>Explore colors from research papers, preview them on a figure and copy a palette for your own work.</p>
+  </div>
+  <section id="studio" aria-label="Live figure editor">
+    <div class="artboard">
+      <div class="row">
+        <div class="segmented" aria-label="Compare slide colors">
+          <button id="original" aria-pressed="false">Original</button>
+          <button id="edited" aria-pressed="true">Recolored</button>
+        </div>
+        <label class="gray"><input id="gray" type="checkbox"> Grayscale</label>
+      </div>
+      <button id="preview" aria-label="Enlarge slide preview"><img id="slide" alt="Slide preview"></button>
+      <div class="row">
+        <div class="identity">
+          <a id="reference"></a>
+          <div id="title"></div>
+        </div>
+        <div class="arrows"><button id="prev" aria-label="Previous figure">←</button><button id="next" aria-label="Next figure">→</button></div>
+      </div>
+    </div>
+    <aside>
+      <div class="row"><h2 id="name">Figure colors</h2><button id="reset">Reset</button></div>
+      <div id="chips"></div>
+      <div class="row edit-actions">
+        <button id="rotate" title="Cycle colors between the fills">↻ Rotate</button>
+        <button id="save">♡ Save</button>
+        <button id="share">Copy link</button>
+      </div>
+      <div class="row copy">
+        <select id="format" aria-label="Palette format">
+          <option>HEX</option><option>Python</option><option>R</option><option>CSS</option>
+        </select>
+        <button id="copyColors">Copy palette</button>
+      </div>
+    </aside>
+  </section>
+  <p class="footnote">Edit up to six frequent solid fills. Text, strokes and photos keep their colors. Grayscale only affects the preview.</p>
+  <div class="row library">
+    <h2>Palette library</h2>
+    <div class="segmented" aria-label="Palette sources">
+      <button data-section="design" aria-pressed="true">Design sets</button>
+      <button data-section="paper" aria-pressed="false">From papers</button>
+      <button data-section="saved" aria-pressed="false">Saved</button>
+    </div>
+  </div>
+  <div id="paper-tools" hidden>
+    <input type="search" id="find" placeholder="Paper, venue or ID" aria-label="Search papers">
+    <select id="hue" aria-label="Contains color">
+      <option value="">Any hue</option><option>Red</option><option>Orange</option><option>Yellow</option>
+      <option>Green</option><option>Teal</option><option>Blue</option><option>Purple</option><option>Pink</option>
+    </select>
+  </div>
+  <div id="cards"></div>
+  <p id="message" role="status" aria-live="polite"></p>
+  <label id="manual" hidden>Copy the selected text<input readonly></label>
+</main>
+<footer></footer>
+</body>
+</html>
