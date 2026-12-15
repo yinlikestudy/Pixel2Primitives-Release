@@ -1,6 +1,7 @@
 name: PDF to PowerPoint
 on:
   push:
+    branches: [main]
     paths:
       - 'pdf2ppt/**'
       - '.github/workflows/pdf2ppt.yml'
@@ -24,7 +25,7 @@ jobs:
           python-version: '3.11'
       - run: |
           sudo apt-get update
-          sudo apt-get install -y libreoffice-impress fontconfig fonts-liberation fonts-crosextra-carlito
+          sudo apt-get install -y libreoffice-impress fontconfig fonts-liberation fonts-crosextra-carlito librsvg2-2
           python -m pip install -e '.[dev]'
       - run: node --check web_app/static/app.js
       - run: python -m pytest -q

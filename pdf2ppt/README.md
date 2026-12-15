@@ -16,7 +16,7 @@ Use **Linux with Python 3.11** and **LibreOffice Impress**. The instructions bel
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y python3-venv python3-pip git fontconfig fonts-liberation libreoffice-impress
+sudo apt-get install -y python3-venv python3-pip git fontconfig fonts-liberation fonts-crosextra-carlito librsvg2-2 libreoffice-impress
 
 git clone https://github.com/yinlikestudy/Pixel2Primitives-Release.git
 cd Pixel2Primitives-Release/pdf2ppt
