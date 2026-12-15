@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pdf2pptx-intervention-v1",
+  "title": "Run-local intervention record",
+  "type": "object",
+  "required": ["format", "id", "status", "reason", "created_at", "repo_head", "repo_dirty_before", "inputs", "outputs"],
+  "properties": {
+    "format": {"const": "pdf2pptx-intervention-v1"},
+    "id": {"type": "string"},
+    "status": {"enum": ["draft", "running", "failed", "complete"]},
+    "reason": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string"},
+    "repo_head": {"type": "string"},
+    "repo_dirty_before": {"type": "array", "items": {"type": "string"}},
+    "inputs": {"type": "object"},
+    "outputs": {"type": "object"},
+    "error": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}

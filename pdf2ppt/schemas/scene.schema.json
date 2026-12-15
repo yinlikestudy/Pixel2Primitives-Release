@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pdf2pptx-scene-v1",
+  "title": "PDF2PPTX Scene IR",
+  "type": "object",
+  "$defs": {
+    "bbox": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {"type": "number"}
+    },
+    "object": {
+      "type": "object",
+      "required": ["id", "type", "bbox", "z"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "type": {"enum": ["preset_shape", "freeform", "connector", "text", "image"]},
+        "bbox": {"$ref": "#/$defs/bbox"},
+        "z": {"type": "number"},
+        "path": {"type": "string", "minLength": 1},
+        "asset_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "rotation": {"type": "number"},
+        "flip_horizontal": {"type": "boolean"},
+        "flip_vertical": {"type": "boolean"},
+        "crop": {"type": "object"}
+      },
+      "allOf": [{
+        "if": {"properties": {"type": {"const": "image"}}},
+        "then": {"required": ["path", "asset_sha256"]}
+      }]
+    },
+    "component": {
+      "type": "object",
+      "required": ["id", "z", "objects"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "z": {"type": "number"},
+        "to_page": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {"type": "number"}
+        },
+        "powerpoint_group": {"type": "boolean"},
+        "objects": {"type": "array", "items": {"$ref": "#/$defs/object"}},
+        "components": {"type": "array", "items": {"$ref": "#/$defs/component"}}
+      }
+    }
+  },
+  "required": ["format", "schema_version", "coordinate_system", "canvas", "objects", "components"],
+  "properties": {
+    "format": {"const": "pdf2pptx-scene-v1"},
+    "schema_version": {"const": 1},
+    "coordinate_system": {
+      "type": "object",
+      "required": ["unit", "origin"],
+      "properties": {"unit": {"const": "pt"}, "origin": {"const": "top-left"}}
+    },
+    "canvas": {"type": "object", "required": ["view_box", "slide_size_pt"]},
+    "objects": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/object"}
+    },
+    "components": {"type": "array", "items": {"$ref": "#/$defs/component"}},
+    "groups": {"type": "array"},
+    "relations": {"type": "array"},
+    "provenance": {"type": "object"}
+  },
+  "additionalProperties": true
+}
