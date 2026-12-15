@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pdf2pptx-run-v1",
+  "title": "PDF2PPTX Harness Run",
+  "type": "object",
+  "required": ["format", "run_id", "status", "created_at", "source", "paths", "stages", "warnings", "errors", "interventions"],
+  "properties": {
+    "format": {"const": "pdf2pptx-run-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["ready_for_reconstruction", "partition_active", "partition_complete", "reconstructed", "review_required", "needs_intervention", "complete", "blocked"]},
+    "created_at": {"type": "string"},
+    "updated_at": {"type": "string"},
+    "source": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "paths": {"type": "object", "additionalProperties": {"type": "string"}},
+    "stages": {"type": "object"},
+    "warnings": {"type": "array", "items": {"type": "object"}},
+    "errors": {"type": "array", "items": {"type": "object"}},
+    "interventions": {"type": "array", "items": {"type": "string"}},
+    "tool_versions": {"type": "object"}
+  },
+  "additionalProperties": true
+}

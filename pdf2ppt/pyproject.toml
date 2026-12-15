@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf2pptx-rule-repair-harness"
+version = "0.2.0"
+description = "Select and convert PDF figures to editable PowerPoint slides locally"
+readme = "README.md"
+license = "CC-BY-4.0"
+requires-python = ">=3.11"
+dependencies = [
+  "Flask>=3.1,<4",
+  "PyMuPDF==1.26.5",
+  "python-pptx==1.0.2",
+  "numpy>=2.0",
+  "Pillow>=10.4",
+  "lxml>=6.1",
+  "Shapely>=2.0",
+  "opencv-python-headless>=4.8",
+  "scikit-image>=0.24",
+  "jsonschema>=4.20",
+  "fonttools>=4.55",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "coverage>=7.0"]
+
+[project.scripts]
+pdf2pptx-harness = "pdf2pptx_harness.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pdf2pptx_harness = ["resources/fontconfig/*.conf"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src", "tests/support", "tests/support/semantic_pipeline"]
+addopts = "-ra --tb=short"

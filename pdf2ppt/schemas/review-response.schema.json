@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pdf2pptx-review-response-v1",
+  "title": "Codex visual review response",
+  "type": "object",
+  "required": ["format", "decision", "selected_candidate", "checks", "evidence", "accepted_warnings", "notes"],
+  "properties": {
+    "format": {"const": "pdf2pptx-review-response-v1"},
+    "decision": {"enum": ["approve", "needs_intervention", "blocked"]},
+    "selected_candidate": {"type": "string", "minLength": 1},
+    "checks": {
+      "type": "object",
+      "required": ["shape_error", "style_error", "dash_error", "arrow_error", "text_error", "image_error", "formula_error", "page_geometry_error", "render_error"],
+      "properties": {
+        "shape_error": {"type": "boolean"},
+        "style_error": {"type": "boolean"},
+        "dash_error": {"type": "boolean"},
+        "arrow_error": {"type": "boolean"},
+        "text_error": {"type": "boolean"},
+        "image_error": {"type": "boolean"},
+        "formula_error": {"type": "boolean"},
+        "page_geometry_error": {"type": "boolean"},
+        "render_error": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "evidence": {"type": "array", "minItems": 3, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "accepted_warnings": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["code", "reason"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

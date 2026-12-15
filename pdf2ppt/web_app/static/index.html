@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FigureSlide · PDF → PowerPoint</title>
+  <link rel="icon" href="./static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./static/style.css">
+  <script defer src="./static/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="./static/mark.svg" alt="">FigureSlide</div>
+  <span class="tagline">PDF <i data-icon="arrow"></i> PowerPoint</span>
+  <nav>
+    <button id="help" class="quiet"><i data-icon="help"></i><span data-t="help"></span></button>
+    <button id="lang" class="quiet"><i data-icon="globe"></i><span data-t="lang"></span></button>
+    <button id="open" class="primary"><i data-icon="upload"></i><span data-t="upload"></span></button>
+    <input id="file" type="file" accept=".pdf,application/pdf" hidden>
+  </nav>
+</header>
+<main>
+  <aside class="pages">
+    <div class="railHead"><span data-t="pages"></span><span id="pageCount"></span></div>
+    <div id="thumbs"></div>
+  </aside>
+  <section class="editor">
+    <div class="bar">
+      <div class="filename"><i data-icon="file"></i><strong id="filename">PDF</strong>
+        <span id="sample" data-t="sample" hidden></span>
+      </div>
+      <div class="tools">
+        <button data-label="prev" id="prev"><i data-icon="prev"></i></button>
+        <label class="pager"><input id="number" inputmode="numeric" aria-label="Page"><span id="total"></span></label>
+        <button data-label="next" id="next"><i data-icon="next"></i></button>
+        <div class="divider"></div>
+        <button data-label="out" id="out"><i data-icon="minus"></i></button>
+        <button data-label="resetZoom" id="percent">100%</button>
+        <button data-label="in" id="in"><i data-icon="plus"></i></button>
+        <button data-label="fit" id="fit"><i data-icon="fit"></i></button>
+        <div class="divider"></div>
+        <button data-label="close" id="remove"><i data-icon="x"></i></button>
+      </div>
+    </div>
+    <div id="viewport">
+      <div id="pad">
+        <div id="paper" hidden>
+          <img alt="PDF" id="page" draggable="false">
+          <div id="box" tabindex="0" data-label="move" hidden>
+            <div id="measure"></div>
+            <b data-grip="nw"></b><b data-grip="n"></b><b data-grip="ne"></b>
+            <b data-grip="e"></b><b data-grip="se"></b><b data-grip="s"></b>
+            <b data-grip="sw"></b><b data-grip="w"></b>
+          </div>
+        </div>
+        <div id="blank" hidden>
+          <i data-icon="upload"></i>
+          <h2 data-t="drop"></h2><p data-t="limit"></p>
+          <button id="browse" class="primary" data-t="upload"></button>
+          <button id="demo" class="quiet" data-t="demo"></button>
+        </div>
+      </div>
+    </div>
+    <div id="loading" hidden><span class="spin"></span><span data-t="loading"></span></div>
+  </section>
+  <aside id="side">
+    <div class="sectiontop">
+      <h1><i data-icon="crop"></i><span data-t="title"></span></h1>
+      <button id="clear" class="link" data-t="clear"></button>
+    </div>
+    <p id="hint" data-t="hint"></p>
+    <button id="preview" data-label="enlarge">
+      <canvas id="crop"></canvas>
+      <img alt="PPTX" id="render" hidden>
+      <span id="noSelection"><i data-icon="select"></i><span data-t="noSelection"></span></span>
+      <i data-icon="expand"></i>
+    </button>
+    <div id="info">
+      <span class="dimensions"><i data-icon="size"></i><span id="size">—</span></span>
+      <button class="link" id="all" data-t="full"></button>
+    </div>
+    <div id="format">
+      <h2 data-t="format"></h2>
+      <div class="formatRow">
+        <svg width="35" height="38" viewBox="0 0 35 38" aria-hidden="true">
+          <path fill="#ffddcc" d="M10 1h14l9 9v22a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4Z"/>
+          <path fill="#ff9969" d="M24 1v7q0 2 2 2h7Z"/>
+          <circle cx="22" cy="23" r="8" fill="#ff9969"/><path d="M22 15v8h8a8 8 0 0 0-8-8" fill="#e95728"/>
+          <rect x="0" y="11" width="19" height="20" rx="3" fill="#d94017"/>
+          <path d="M7 27V16h4a3.3 3.3 0 1 1 0 6.6H7" stroke="white" stroke-width="2" fill="none"/>
+        </svg>
+        <div><strong>PowerPoint</strong><small data-t="pptx"></small></div>
+        <i data-icon="check"></i>
+      </div>
+    </div>
+    <div id="progress" role="status" hidden><span class="spin"></span><span id="stage"></span><span id="clock"></span></div>
+    <div id="success" hidden><i data-icon="check"></i><span data-t="done"></span></div>
+    <div id="failure" role="alert" hidden></div>
+    <button class="primary action" id="convert"><span data-t="convert"></span><i data-icon="arrow"></i></button>
+    <a class="primary action" id="download" download hidden><i data-icon="download"></i><span data-t="download"></span></a>
+    <button class="quiet action" id="again" data-t="again" hidden></button>
+    <footer><i data-icon="shield"></i><span data-t="privacy"></span></footer>
+  </aside>
+</main>
+<dialog id="manual">
+  <div class="sectiontop"><h1 data-t="help"></h1><button class="quiet" data-close data-label="closeModal"><i data-icon="x"></i></button></div>
+  <ol><li data-t="help1"></li><li data-t="help2"></li><li data-t="help3"></li></ol>
+  <p data-t="limits"></p><p data-t="cleanup"></p>
+</dialog>
+<dialog id="compare">
+  <div class="sectiontop"><h1 data-t="preview"></h1><button class="quiet" data-close data-label="closeModal"><i data-icon="x"></i></button></div>
+  <div class="pair">
+    <figure><figcaption data-t="original"></figcaption><img id="largeSource" alt="PDF"></figure>
+    <figure id="renderPane"><figcaption data-t="reconstructed"></figcaption><img id="largeResult" alt="PPTX"></figure>
+  </div>
+</dialog>
+<div id="drop" hidden><div><i data-icon="upload"></i><span data-t="drop"></span></div></div>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>

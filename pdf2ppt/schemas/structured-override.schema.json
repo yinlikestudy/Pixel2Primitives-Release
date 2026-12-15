@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pdf2pptx-structured-override-v1",
+  "title": "Run-local structured Scene override",
+  "type": "object",
+  "required": ["format", "base_candidate", "operations"],
+  "properties": {
+    "format": {"const": "pdf2pptx-structured-override-v1"},
+    "base_candidate": {"type": "string", "minLength": 1},
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["op"],
+        "properties": {
+          "op": {
+            "enum": ["set_dash", "set_z", "set_bbox", "set_crop", "replace_object", "remove_object", "add_object"]
+          },
+          "object_id": {"type": "string", "minLength": 1},
+          "dashes": {"type": "string"},
+          "line_cap": {"type": ["integer", "array"]},
+          "z": {"type": "number"},
+          "bbox": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+          "crop": {"type": ["object", "null"]},
+          "value": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

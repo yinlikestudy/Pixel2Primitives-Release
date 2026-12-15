@@ -1,0 +1,32 @@
+name: PDF to PowerPoint
+on:
+  push:
+    paths:
+      - 'pdf2ppt/**'
+      - '.github/workflows/pdf2ppt.yml'
+  pull_request:
+    paths:
+      - 'pdf2ppt/**'
+      - '.github/workflows/pdf2ppt.yml'
+defaults:
+  run:
+    working-directory: pdf2ppt
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-impress fontconfig fonts-liberation fonts-crosextra-carlito
+          python -m pip install -e '.[dev]'
+      - run: node --check web_app/static/app.js
+      - run: python -m pytest -q
+        env:
+          PDF2PPTX_TEST_LO: '1'
